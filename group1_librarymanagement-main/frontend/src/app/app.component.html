@@ -1,0 +1,31 @@
+<!-- =========================================================================
+     AppComponent Template
+     Zweck:
+     - Globaler Seitenkopf (Header + Navigation)
+     - RouterOutlet für Seiteninhalte
+     ========================================================================= -->
+
+<!-- ===== Header mit Titel + Navigation ===== -->
+<header class="app-header">
+    <div class="app-header__inner">
+
+        <!-- App-Titel / Branding -->
+        <div class="app-header__brand">
+            <h1>Bibliotheksverwaltung</h1>
+        </div>
+        <!-- Hauptnavigation der Anwendung -->
+        <nav class="app-nav">
+            <a routerLink="/reminders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                Mahnwesen
+            </a>
+            <a routerLink="/publications" routerLinkActive="active" >Katalog</a>
+            <a routerLink="/publications/new" routerLinkActive="active">Neu anlegen</a>
+            <a routerLink="/borrowings" routerLinkActive="active">Ausleihen</a>
+            <a routerLink="/master-data" routerLinkActive="active">Stammdaten</a>
+        </nav>
+    </div>
+</header>
+<!-- Bereich für dynamische Inhalte -->
+<main class="app-main">
+    <router-outlet />
+</main>

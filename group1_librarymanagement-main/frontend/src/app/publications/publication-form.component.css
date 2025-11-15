@@ -1,0 +1,122 @@
+/* Grundlayout */
+.form {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    padding: 1.75rem;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+/* Abschnitte */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem 1.5rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.field--full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+input,
+textarea,
+select {
+    border: 1px solid #cbd5f5;
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #ffffff;
+    transition: border 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.field--invalid input,
+.field--invalid textarea,
+.field--invalid select {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+small {
+    color: #dc2626;
+    font-size: 0.85rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Buttons */
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button[type='submit'] {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #ffffff;
+    box-shadow: 0 12px 18px rgba(37, 99, 235, 0.25);
+}
+
+button[type='submit']:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 22px rgba(37, 99, 235, 0.3);
+}
+
+.secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.secondary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #cbd5e1;
+}
+
+.danger {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.danger:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #dc2626;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

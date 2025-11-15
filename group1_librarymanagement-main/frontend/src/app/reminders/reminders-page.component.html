@@ -1,0 +1,85 @@
+<!-- ===== Seitenkopf: Titel + Aktualisierungsbutton ===== -->
+<section class="page-section">
+    <header class="section-header">
+        <div>
+            <h2>Mahnwesen</h2>
+            <p>Verwalte Mahnstufen und Verlustfälle überfälliger Ausleihen.</p>
+        </div>
+
+        <button type="button" class="secondary" (click)="loadCases()" [disabled]="loading">
+            Aktualisieren
+        </button>
+    </header>
+
+    <!-- ===== Hinweise & Fehlermeldungen ===== -->
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    <p *ngIf="loading && !errorMessage" class="hint">Lade Mahnungen …</p>
+    <p *ngIf="!loading && cases.length === 0 && !errorMessage" class="hint">
+        Aktuell gibt es keine überfälligen Ausleihen.
+    </p>
+
+    <!-- ===== Mahnliste ===== -->
+    <section class="panel">
+    <div *ngIf="cases.length > 0" class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Ausleihe</th>
+                <th>Ausleiher:in</th>
+                <th>Publikation</th>
+                <th>Ausgabe</th>
+                <th>Fälligkeit</th>
+                <th>Letzte Mahnung</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let item of cases; trackBy: trackById" [class.waiting]="!item.canCreateReminder && item.reminderCount > 0 && !item.lost">
+                <td>
+                    <strong>#{{ item.borrowingId }}</strong>
+                </td>
+                <td>
+                    <strong>{{ item.borrower.firstName }} {{ item.borrower.lastName }}</strong>
+                    <div class="muted">Matrikel {{ item.borrower.matriculationNumber }}</div>
+                </td>
+                <td>
+                    <strong>{{ item.publication.name }}</strong>
+                    <div class="muted">ID: {{ item.publication.id }}</div>
+                </td>
+                <td>{{ item.issueDate | date: 'dd.MM.yyyy' }}</td>
+                <td>{{ item.dueDate | date: 'dd.MM.yyyy' }}</td>
+                <td>
+                    <span *ngIf="item.lastReminderDate; else noReminder">{{ item.lastReminderDate | date: 'dd.MM.yyyy' }}</span>
+                    <ng-template #noReminder><span class="muted">keine</span></ng-template>
+                    <div *ngIf="item.reminderCount > 0 && !item.canCreateReminder && item.reminderCount < 3" class="muted">
+                        Nächste Mahnung ab {{ nextReminderDate(item) | date: 'dd.MM.yyyy' }}
+                    </div>
+                </td>
+                <td>
+                    <span class="status">{{ statusLabel(item) }}</span>
+                </td>
+                <td class="actions">
+                    <button
+                            type="button"
+                            class="primary"
+                            (click)="createReminder(item)"
+                            [disabled]="loading || !item.canCreateReminder"
+                    >
+                        Mahnung erstellen
+                    </button>
+                    <button
+                            type="button"
+                            class="danger"
+                            (click)="markAsLost(item)"
+                            [disabled]="loading || !item.canMarkLoss"
+                    >
+                        Verlust markieren
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+ </section>
+</section>

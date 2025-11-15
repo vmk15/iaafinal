@@ -1,0 +1,87 @@
+/* Grundlayout der Seite */
+.page-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+}
+
+/* Header über dem Formular */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+.section-header p {
+    margin: 0.25rem 0 0;
+    color: #4f4f4f;
+}
+
+/* Aktionen (Speichern / Abbrechen) */
+.actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Formularstruktur */
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1 1 12rem;
+}
+
+.form-field span {
+    font-weight: 600;
+
+    color: #111827;
+}
+
+.form-field select,
+.form-field input[type="date"] {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #d0d7e2;
+    background-color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-field select:focus,
+.form-field input[type="date"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+a.secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.6rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a.secondary:hover {
+    transform: translateY(-1px);
+    background: #cbd5e1;
+    text-decoration: none; /* wichtig! */
+}

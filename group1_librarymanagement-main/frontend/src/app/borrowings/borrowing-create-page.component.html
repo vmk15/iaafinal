@@ -1,0 +1,47 @@
+<!-- Seite: Neue Ausleihe anlegen -->
+<section class="page-section">
+    <header>
+        <h2>Neue Ausleihe</h2>
+        <p>Wähle Publikation, Ausleiher:in und Ausgabedatum. Pflichtfelder sind mit * markiert.</p>
+    </header>
+
+    <!-- Fehlermeldung -->
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+    <!-- Formular zum Anlegen der Ausleihe -->
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+        <div class="form-grid">
+            <label class="form-field">
+            <span>Publikation *</span>
+            <select formControlName="publicationId">
+                <option [ngValue]="null" disabled>Bitte auswählen</option>
+                <option *ngFor="let publication of publications" [ngValue]="publication.id">
+                    {{ publication.name }}
+                </option>
+            </select>
+        </label>
+
+            <label class="form-field">
+            <span>Ausleiher:in *</span>
+            <select formControlName="borrowerId">
+                <option [ngValue]="null" disabled>Bitte auswählen</option>
+                <option *ngFor="let borrower of borrowers" [ngValue]="borrower.id">
+                    {{ borrower.firstName }} {{ borrower.lastName }} ({{ borrower.matriculationNumber }})
+                </option>
+            </select>
+        </label>
+
+            <label class="form-field">
+            <span>Ausgabedatum *</span>
+            <input type="date" formControlName="issueDate" />
+        </label>
+        </div>
+
+        <!-- Formularaktionen -->
+        <div class="actions">
+            <button type="submit" [disabled]="loading">Speichern</button>
+            <a routerLink="/borrowings" class="secondary">Abbrechen</a>
+        </div>
+
+    </form>
+</section>

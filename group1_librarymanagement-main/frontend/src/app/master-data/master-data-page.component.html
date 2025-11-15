@@ -1,0 +1,124 @@
+<!-- Stammdaten: Typen, Schlagwörter und Ausleiher:innen -->
+<section class="page-section">
+    <header>
+        <h2>Stammdaten</h2>
+        <p>Pflege von Publikationstypen, Schlagwörtern und Ausleiher:innen.</p>
+    </header>
+
+    <!-- Bereich: Publikationstypen -->
+    <section class="card">
+        <div class="card-header">
+            <h3>Publikationstypen</h3>
+            <button type="button" class="sort-toggle" (click)="toggleTypeSort()">
+                Name <span class="sort-icon">{{ getTypeSortIcon() }}</span>
+            </button>
+        </div>
+    <form [formGroup]="typeForm" (ngSubmit)="addType()" class="inline-form" novalidate>
+      <input type="text" placeholder="Neuer Typ" formControlName="name" />
+      <button type="submit">Hinzufügen</button>
+    </form>
+        <ul class="item-list">
+            <li *ngFor="let type of types">
+                <ng-container *ngIf="editingTypeId !== type.id; else editType">
+                    <span>{{ type.name }}</span>
+                    <div class="actions">
+                        <button type="button" class="secondary" (click)="startEditType(type)">Bearbeiten</button>
+                        <button type="button" class="danger" (click)="deleteType(type.id)">Löschen</button>
+                    </div>
+                </ng-container>
+                <ng-template #editType>
+                    <input type="text" [(ngModel)]="editTypeName" name="editTypeName-{{ type.id }}" />
+                    <div class="actions">
+                        <button type="button" (click)="saveType()">Speichern</button>
+                        <button type="button" class="secondary" (click)="cancelTypeEdit()">Abbrechen</button>
+                    </div>
+                </ng-template>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Bereich: Schlagwörter -->
+    <section class="card">
+        <div class="card-header">
+            <h3>Schlagwörter</h3>
+            <button type="button" class="sort-toggle" (click)="toggleTagSort()">
+                Name <span class="sort-icon">{{ getTagSortIcon() }}</span>
+            </button>
+        </div>
+        <form [formGroup]="tagForm" (ngSubmit)="addTag()" class="inline-form" novalidate>
+            <input type="text" placeholder="Neues Schlagwort" formControlName="name" />
+            <button type="submit">Hinzufügen</button>
+        </form>
+        <ul class="item-list">
+            <li *ngFor="let tag of tags">
+                <ng-container *ngIf="editingTagId !== tag.id; else editTag">
+                    <span>{{ tag.name }}</span>
+                    <div class="actions">
+                        <button type="button" class="secondary" (click)="startEditTag(tag)">Bearbeiten</button>
+                        <button type="button" class="danger" (click)="deleteTag(tag.id)">Löschen</button>
+                    </div>
+                </ng-container>
+                <ng-template #editTag>
+                    <input type="text" [(ngModel)]="editTagName" name="editTagName-{{ tag.id }}" />
+                    <div class="actions">
+                        <button type="button" (click)="saveTag()">Speichern</button>
+                        <button type="button" class="secondary" (click)="cancelTagEdit()">Abbrechen</button>
+                    </div>
+                </ng-template>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Bereich: Ausleiher:innen -->
+    <section class="card">
+        <div class="card-header">
+            <h3>Ausleiher:innen</h3>
+            <div class="sort-group">
+                <button type="button" class="sort-toggle" (click)="toggleBorrowerSort('name')">
+                    Name <span class="sort-icon">{{ getBorrowerSortIcon('name') }}</span>
+                </button>
+                <button type="button" class="sort-toggle" (click)="toggleBorrowerSort('matriculationNumber')">
+                    Matrikel-Nr. <span class="sort-icon">{{ getBorrowerSortIcon('matriculationNumber') }}</span>
+                </button>
+            </div>
+        </div>
+
+        <form [formGroup]="borrowerForm" (ngSubmit)="addBorrower()" class="borrower-form" novalidate>
+            <input type="text" placeholder="Vorname" formControlName="firstName" />
+            <input type="text" placeholder="Nachname" formControlName="lastName" />
+            <input type="text" placeholder="Matrikelnummer" formControlName="matriculationNumber" />
+            <button type="submit">Hinzufügen</button>
+        </form>
+
+
+        <ul class="item-list">
+            <li *ngFor="let borrower of borrowers">
+                <ng-container *ngIf="editingBorrowerId !== borrower.id; else editBorrowerTpl">
+                    <span>{{ borrower.firstName }} {{ borrower.lastName }} – {{ borrower.matriculationNumber }}</span>
+                    <div class="actions">
+                        <button type="button" class="secondary" (click)="startEditBorrower(borrower)">Bearbeiten</button>
+                        <button type="button" class="danger" (click)="deleteBorrower(borrower.id)">Löschen</button>
+                    </div>
+                </ng-container>
+
+                <ng-template #editBorrowerTpl>
+                    <span class="borrower-label">
+                         {{ editBorrower.firstName }} {{ editBorrower.lastName }} – {{ editBorrower.matriculationNumber }}
+                    </span>
+
+                        <input type="text" [(ngModel)]="editBorrower.firstName" name="editBorrowerFirst-{{ borrower.id }}" />
+                        <input type="text" [(ngModel)]="editBorrower.lastName" name="editBorrowerLast-{{ borrower.id }}" />
+                        <input
+                                type="text"
+                                [(ngModel)]="editBorrower.matriculationNumber"
+                                name="editBorrowerMat-{{ borrower.id }}"
+                        />
+                    <div class="actions">
+                        <button type="button" (click)="saveBorrower()">Speichern</button>
+                        <button type="button" class="secondary" (click)="cancelBorrowerEdit()">Abbrechen</button>
+                    </div>
+                </ng-template>
+            </li>
+        </ul>
+    </section>
+</section>

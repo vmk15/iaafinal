@@ -1,0 +1,86 @@
+
+/* Basislayout für die App-Hülle */
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+/* Header-Bereich */
+.app-header {
+    background: var(--color-header-bg);
+    color: var(--color-header-text);
+    padding: 1.5rem 1rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+}
+
+.app-header__inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: space-between;
+}
+
+.app-header__brand h1 {
+    margin: 0;
+    font-size: 1.9rem;
+}
+
+.app-header__brand p {
+    margin: 0.35rem 0 0;
+    max-width: 520px;
+    color: rgba(248, 250, 252, 0.75);
+}
+
+/* Navigation */
+.app-nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.app-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.2rem;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 600;
+    background: var(--color-nav-pill-bg);
+    color: var(--color-header-bg);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.app-nav a:hover {
+    transform: translateY(-1px);
+    background: var(--color-nav-pill-bg-hover);
+}
+
+.app-nav a.active {
+    background: var(--color-nav-pill-active);
+    color: var(--color-header-bg);
+}
+
+/* Hauptinhalt */
+.app-main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 720px) {
+    .app-header__inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .app-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

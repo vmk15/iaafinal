@@ -1,0 +1,141 @@
+/* Grundlayout der Seite */
+.page-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Abschnitts-Header oben auf der Seite */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+.section-header p {
+    margin: 0.25rem 0 0;
+    color: #4f4f4f;
+}
+
+/* Überschrift/Untertitel innerhalb von Cards/Abschnitten */
+header h2 {
+    margin: 0;
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    color: #4f4f4f;
+}
+
+/* Kartenlayout für Typen / Tags / Borrower */
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Sortiergruppe innerhalb der Card (Buttons usw.) */
+.sort-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Inline-Formulare für neue Typen/Tags/Borrower */
+.inline-form,
+.borrower-form {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.inline-form input,
+.borrower-form input {
+    flex: 1 1 12rem;
+    padding: 0.5rem;
+    border-radius: 10px;
+    border: 1px solid #c8ccd4;
+}
+
+/* Buttons in den Inline-Formularen & Actions-Bereich */
+.inline-form button,
+.borrower-form button,
+.actions button {
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Standard-Aktionsfarbe (blau) für Buttons ohne .secondary/.danger */
+.inline-form button,
+.borrower-form button,
+.actions button:not(.secondary):not(.danger) {
+    background-color: #1d4ed8;
+    color: #fff;
+}
+
+/* Actions-Container z.B. für Bearbeiten/Löschen neben Items */
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Liste der Master-Data-Einträge */
+.item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.item-list li:last-child {
+    border-bottom: none;
+}
+
+.item-list input {
+    flex: 1 1 16rem;
+    padding: 0.5rem;
+    border-radius: 10px;
+    border: 1px solid #c8ccd4;
+}
+
+/* Editbereich für Borrower (Name + Matrikel etc.) */
+.borrower-edit {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+}

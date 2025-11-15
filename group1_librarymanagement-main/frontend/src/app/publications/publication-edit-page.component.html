@@ -1,0 +1,26 @@
+<!-- Bearbeitungsseite für eine bestehende Publikation --> -->
+<section class="page-section">
+    <header>
+        <h2>Publikation bearbeiten</h2>
+        <p>Hier lassen sich Metadaten anpassen oder der Eintrag komplett entfernen.</p>
+    </header>
+
+    <p *ngIf="loading" class="hint">Lade Details …</p>
+    <p *ngIf="errorMessage && !loading" class="error">{{ errorMessage }}</p>
+
+    <ng-container *ngIf="!loading && publication">
+        <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+        <p *ngIf="deleteError" class="error">{{ deleteError }}</p>
+
+        <app-publication-form
+                [initialValue]="publication"
+                [pending]="saving || deleting"
+                [showDelete]="true"
+                [types]="types"
+                [tags]="tags"
+                submitLabel="Speichern"
+                (save)="handleSave($event)"
+                (delete)="handleDelete()"
+        ></app-publication-form>
+    </ng-container>
+</section>

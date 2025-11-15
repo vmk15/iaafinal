@@ -1,0 +1,42 @@
+# Docs reference samples should never be tracked when built locally
+/docs/references/**/node_modules/
+/docs/references/**/target/
+/docs/references/**/dist/
+/docs/references/**/.idea/
+/docs/references/**/.angular/
+
+# Maven/Java build artifacts
+/target/
+**/target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Archives
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Node/Angular artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+out-tsc/
+.angular/
+
+# IDE
+.idea/
+.vscode/
+
+# Scripts
+scripts/*.log
+scripts/*.tmp
+!scripts/.gitkeep
+!scripts/dev.sh
+

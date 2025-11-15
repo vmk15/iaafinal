@@ -1,0 +1,18 @@
+<!-- Neue Publikation anlegen -->
+<section class="page-section">
+    <header>
+        <h2>Neue Publikation anlegen</h2>
+        <p>Pflichtfelder sind mit * markiert. Nach dem Speichern wechselst du automatisch in die Detailansicht.</p>
+    </header>
+
+    <!-- Fehlermeldung -->
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+    <!-- Formular -->
+    <app-publication-form
+            [pending]="saving"
+            [types]="types"
+            [tags]="tags"
+            (save)="handleSave($event)"
+    ></app-publication-form>
+</section>

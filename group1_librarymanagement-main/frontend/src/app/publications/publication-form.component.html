@@ -1,0 +1,85 @@
+
+<!-- Formular zum Erfassen und Bearbeiten von Publikationen -->
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-grid">
+        <div class="field" [class.field--invalid]="hasError('pubKey')">
+            <label for="pubKey">PubKey *</label>
+            <input id="pubKey" type="text" formControlName="pubKey" autocomplete="off" />
+            <small *ngIf="hasError('pubKey')">Bitte einen eindeutigen Schlüssel vergeben (mindestens 3 Zeichen).</small>
+        </div>
+
+        <!-- Titel -->
+        <div class="field" [class.field--invalid]="hasError('title')">
+            <label for="title">Titel *</label>
+            <input id="title" type="text" formControlName="title" autocomplete="off" />
+            <small *ngIf="hasError('title')">Der Titel wird benötigt.</small>
+        </div>
+
+        <!-- Autor:innen -->
+        <div class="field field--full" [class.field--invalid]="hasError('authors')">
+            <label for="authors">Autor:innen *</label>
+            <textarea id="authors" rows="2" formControlName="authors" placeholder="Kommagetrennte Liste"></textarea>
+            <small *ngIf="hasError('authors')">Mindestens eine Person eintragen.</small>
+        </div>
+
+        <!-- Erscheinungsdatum -->
+        <div class="field">
+            <label for="publicationDate">Erscheinungsdatum</label>
+            <input id="publicationDate" type="date" formControlName="publicationDate" />
+        </div>
+
+        <!-- Verlag -->
+        <div class="field">
+            <label for="publisher">Verlag</label>
+            <input id="publisher" type="text" formControlName="publisher" autocomplete="off" />
+        </div>
+
+        <!-- Publikationstyp -->
+        <div class="field" [class.field--invalid]="hasError('typeId')">
+            <label for="type">Publikationstyp *</label>
+             <select id="type" formControlName="typeId">
+            <option [ngValue]="null" disabled>Bitte wählen</option>
+            <option *ngFor="let option of types" [ngValue]="option.id">{{ option.name }}</option>
+            </select>
+            <small *ngIf="hasError('typeId')">Bitte einen Typ auswählen.</small>
+        </div>
+
+        <!-- ISBN -->
+        <div class="field" [class.field--invalid]="hasError('isbn')">
+            <label for="isbn">ISBN</label>
+            <input id="isbn" type="text" formControlName="isbn" autocomplete="off" placeholder="978-..." />
+      <small *ngIf="hasError('isbn')">ISBN der Länge 10 oder 13 eingeben.</small>
+        </div>
+
+        <!-- Bestand -->
+        <div class="field">
+            <label for="stockCount">Bestand *</label>
+            <input id="stockCount" type="number" formControlName="stockCount" min="0" />
+        </div>
+
+        <!-- Tags -->
+        <div class="field field--full">
+            <label for="tagIds">Schlagwörter</label>
+            <select id="tagIds" formControlName="tagIds" multiple>
+                <option *ngFor="let tag of tags" [ngValue]="tag.id">{{ tag.name }}</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Aktionen: Speichern, Zurücksetzen, Löschen -->
+    <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid || pending">{{ submitLabel }}</button>
+        <button type="button" class="secondary" (click)="resetForm()" [disabled]="pending">
+            Zurücksetzen
+        </button>
+        <button
+                *ngIf="showDelete"
+                type="button"
+                class="danger"
+                (click)="triggerDelete()"
+                [disabled]="pending"
+        >
+            Löschen
+        </button>
+    </div>
+</form>

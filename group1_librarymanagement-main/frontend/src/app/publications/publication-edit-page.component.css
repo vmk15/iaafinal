@@ -1,0 +1,18 @@
+/* Grundlayout für die Seite */
+.page-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Abschnitte / Seitentitel */
+header h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #0f172a;
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    color: #475569;
+}

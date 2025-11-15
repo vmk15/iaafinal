@@ -1,0 +1,113 @@
+<!-- Filterbereich -->
+<section class="panel">
+    <h2>Filter</h2>
+    <form class="filter-form" [formGroup]="filterForm" (ngSubmit)="applyFilters()">
+        <div class="filter-grid">
+            <label>
+                <span>Suche</span>
+                <input type="text" formControlName="query" placeholder="Titel, Autor:in, Verlag oder PubKey" />
+            </label>
+
+            <label>
+                <span>Typ</span>
+                <select formControlName="typeId">
+                    <option [ngValue]="null">Alle</option>
+                    <option *ngFor="let option of publicationTypes" [ngValue]="option.id">{{ option.name }}</option>
+                </select>
+            </label>
+
+            <label class="filter-grid__full">
+                <span>Tags (Für Mehrfachauswahl Strg bzw. Cmd gedrückt halten)</span>
+                <select formControlName="tagIds" multiple>
+                    <option *ngFor="let tag of availableTags" [ngValue]="tag.id">{{ tag.name }}</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="filter-actions">
+            <button type="submit" [disabled]="loading">Anwenden</button>
+            <button type="button" class="secondary" (click)="resetFilters()" [disabled]="loading">Zurücksetzen</button>
+        </div>
+    </form>
+</section>
+
+<!-- Ergebnisliste -->
+<section class="panel">
+    <div class="panel__header">
+        <h2>Katalog</h2>
+        <span *ngIf="!loading">{{ totalElements }} Einträge</span>
+    </div>
+
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    <p *ngIf="loading && !errorMessage" class="hint">Lade Publikationen …</p>
+    <p *ngIf="!loading && publications.length === 0 && !errorMessage" class="hint">Noch keine Publikationen passend zum Filter.</p>
+
+    <div *ngIf="publications.length > 0" class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('title')">
+                        Titel <span class="sort-icon">{{ getSortIcon('title') }}</span>
+                    </button>
+                </th>
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('authors')">
+                        Autor:innen <span class="sort-icon">{{ getSortIcon('authors') }}</span>
+                    </button>
+                </th>
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('type')">
+                        Typ <span class="sort-icon">{{ getSortIcon('type') }}</span>
+                    </button>
+                </th>
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('stockCount')">
+                        Bestand <span class="sort-icon">{{ getSortIcon('stockCount') }}</span>
+                    </button>
+                </th>
+
+                <th>Tags</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let publication of publications; trackBy: trackById">
+                <td>
+                    <div class="title-cell">
+                        <strong>{{ publication.title }}</strong>
+                        <small class="muted">{{ publication.pubKey }}</small>
+                        <small class="muted" *ngIf="publication.publicationDate">{{ publication.publicationDate }}</small>
+                        <small class="muted" *ngIf="publication.publisher">{{ publication.publisher }}</small>
+                        <small class="muted" *ngIf="publication.isbn">ISBN {{ publication.isbn }}</small>
+                    </div>
+                </td>
+                <td>{{ publication.authors.join(', ') }}</td>
+                <td>{{ publication.type?.name || '–' }}</td>
+                <td>{{ publication.stockCount }}</td>
+                <td>
+                    <span class="tag" *ngFor="let tag of publication.tags">{{ tag.name }}</span>
+                </td>
+                <td class="actions">
+                    <a [routerLink]="['/publications', publication.id]">Bearbeiten</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+        <button type="button" class="secondary" (click)="goToPrevious()" [disabled]="page === 0 || loading">
+            Zurück
+        </button>
+        <span>Seite {{ page + 1 }} von {{ totalPages }}</span>
+        <button
+                type="button"
+                class="secondary"
+                (click)="goToNext()"
+                [disabled]="page + 1 >= totalPages || loading"
+        >
+            Weiter
+        </button>
+    </div>
+</section>

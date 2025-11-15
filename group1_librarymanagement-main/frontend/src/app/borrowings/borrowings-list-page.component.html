@@ -1,0 +1,92 @@
+<!-- Seite: Übersicht aller Ausleihvorgänge -->
+<section class="page-section">
+    <header class="section-header">
+        <div>
+            <h2>Ausleihvorgänge</h2>
+            <p>Zeigt aktuelle und abgeschlossene Ausleihen inklusive Rückgabestatus.</p>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="secondary" (click)="toggleActiveOnly()" [disabled]="loading">
+                {{ activeOnly ? 'Alle anzeigen' : 'Nur aktive' }}
+            </button>
+            <a routerLink="/borrowings/new" class="new-borrowing-btn">Neue Ausleihe</a>
+        </div>
+    </header>
+
+    <!-- Hinweise & Fehlermeldungen -->
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    <p *ngIf="loading && !errorMessage" class="hint">Lade Ausleihvorgänge …</p>
+    <p *ngIf="!loading && borrowings.length === 0 && !errorMessage" class="hint">
+        Aktuell sind keine Ausleihvorgänge vorhanden.
+    </p>
+
+    <!-- Tabelle mit allen Ausleihvorgängen -->
+    <section class="panel">
+    <div *ngIf="borrowings.length > 0" class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('publication')">
+                        Publikation <span class="sort-icon">{{ getSortIcon('publication') }}</span>
+                    </button>
+                </th>
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('borrower')">
+                        Ausleiher:in <span class="sort-icon">{{ getSortIcon('borrower') }}</span>
+                    </button>
+                </th>
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('issueDate')">
+                        Ausgabe <span class="sort-icon">{{ getSortIcon('issueDate') }}</span>
+                    </button>
+                </th>
+                <th>
+                    <button type="button" class="sort-toggle" (click)="toggleSort('returnDate')">
+                        Rückgabe <span class="sort-icon">{{ getSortIcon('returnDate') }}</span>
+                    </button>
+                </th>
+                <th class="actions-header"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr
+          *ngFor="let borrowing of borrowings; trackBy: trackById"
+                [class.overdue]="borrowing.overdue"
+                [class.lost]="borrowing.lost"
+        >
+                <td>
+                    <strong>{{ borrowing.publication.name }}</strong>
+                    <div class="muted">ID: {{ borrowing.publication.id }}</div>
+                </td>
+                <td>
+                    <strong>{{ borrowing.borrower.firstName }} {{ borrowing.borrower.lastName }}</strong>
+                    <div class="muted">Matrikel {{ borrowing.borrower.matriculationNumber }}</div>
+                </td>
+                <td>{{ borrowing.issueDate | date: 'dd.MM.yyyy' }}</td>
+                <td>
+                    <span *ngIf="borrowing.returnDate; else notReturned">{{ borrowing.returnDate | date: 'dd.MM.yyyy' }}</span>
+                    <ng-template #notReturned>
+              <span *ngIf="borrowing.lost" class="status lost">verloren</span>
+              <span *ngIf="!borrowing.lost" [class.status]="true" [class.overdue-text]="borrowing.overdue">
+                fällig {{ borrowing.dueDate | date: 'dd.MM.yyyy' }}
+              </span>
+                    </ng-template>
+                </td>
+                <td class="actions">
+                    <button
+                            type="button"
+                            class="primary"
+                            (click)="markReturned(borrowing)"
+              [disabled]="loading || borrowing.returnDate !== null || borrowing.lost"
+                    >
+                        Zurücknehmen
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    </section>
+</section>

@@ -1,0 +1,26 @@
+.page-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+.section-header p {
+    margin: 0.25rem 0 0;
+    color: #4f4f4f;
+}
+
+/* Tabellen-spezifischer Zustand nur für diese Seite */
+tbody tr.waiting {
+    background-color: #fff7e6;
+}
